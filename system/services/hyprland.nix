@@ -6,8 +6,6 @@
   ...
 }:
 {
-  imports = [ inputs.hyprland.nixosModules.default ];
-
   config = lib.mkIf (config.environment.desktop.windowManager == "hyprland") {
     environment = {
       systemPackages = [
