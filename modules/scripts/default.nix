@@ -13,6 +13,7 @@ let
       };
       workspace-switch = pkgs.callPackage ./workspace-switch.nix { inherit pkgs; };
       vscode-sha-fetch = pkgs.callPackage ./vscode-sha-fetch.nix { inherit pkgs; };
+      run-rdp = pkgs.callPackage ./run-rdp.nix { inherit pkgs; };
     in
     {
       home.packages = [
@@ -35,6 +36,9 @@ let
 
         # VSCode SHA fetcher
         vscode-sha-fetch # fetch sha256 for VSCode extensions
+
+        # Remote desktop
+        run-rdp # open an .rdp file with sdl-freerdp
       ]
       ++ (pkgs.sxm.scripts or [ ]);
     };
